@@ -1,0 +1,142 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/payment")({
+  head: () => ({
+    meta: [
+      { title: "Как оплатить — AnarchyWorld" },
+      { name: "description", content: "Инструкция по покупке доната на AnarchyWorld." },
+      { property: "og:title", content: "Как оплатить — AnarchyWorld" },
+      { property: "og:description", content: "Пошаговая инструкция по покупке привилегий." },
+    ],
+  }),
+  component: PaymentPage,
+});
+
+const steps = [
+  {
+    n: "01",
+    title: "Выбери привилегию",
+    desc: "Зайди на главную, посмотри список привилегий и выбери ту, что подходит тебе по цене и возможностям.",
+  },
+  {
+    n: "02",
+    title: "Напиши в Telegram",
+    desc: "Свяжись с администратором в Telegram. Укажи свой ник в Minecraft и какую привилегию хочешь купить.",
+  },
+  {
+    n: "03",
+    title: "Оплати удобным способом",
+    desc: "Оплата принимается через СБП или перевод на карту. Реквизиты вышлет администратор.",
+  },
+  {
+    n: "04",
+    title: "Получи донат на сервере",
+    desc: "После подтверждения оплаты привилегия выдаётся в течение 5–15 минут. Заходи на сервер и пиши /donate проверить.",
+  },
+];
+
+const methods = [
+  { name: "СБП", desc: "Перевод по номеру телефона", icon: "📱" },
+  { name: "Карта РФ", desc: "Visa / MasterCard / МИР", icon: "💳" },
+];
+
+function PaymentPage() {
+  return (
+    <div className="min-h-screen px-6 py-16 md:py-24">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-14 md:mb-20">
+          <h1 className="font-pixel text-2xl md:text-4xl text-glow-strong mb-4">
+            КАК ОПЛАТИТЬ
+          </h1>
+          <p className="text-muted-foreground text-sm md:text-base">
+            4 простых шага и привилегия у тебя в руках
+          </p>
+        </div>
+
+        {/* Steps */}
+        <div className="grid sm:grid-cols-2 gap-5 md:gap-6 mb-16 md:mb-20">
+          {steps.map((s) => (
+            <div
+              key={s.n}
+              className="card-glow-border rounded-2xl p-6 md:p-7 group hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="font-pixel text-3xl md:text-4xl text-glow mb-4">
+                {s.n}
+              </div>
+              <h3 className="font-pixel text-sm text-foreground mb-3 tracking-wide">
+                {s.title}
+              </h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                {s.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Methods */}
+        <div className="mb-16 md:mb-20">
+          <h2 className="font-pixel text-lg md:text-2xl text-glow text-center mb-8 md:mb-10">
+            СПОСОБЫ ОПЛАТЫ
+          </h2>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {methods.map((m) => (
+              <div
+                key={m.name}
+                className="card-glass rounded-2xl p-6 text-center hover:scale-[1.03] transition-transform duration-300"
+              >
+                <div className="text-4xl mb-3">{m.icon}</div>
+                <div className="font-pixel text-xs text-foreground mb-2 tracking-wider">
+                  {m.name}
+                </div>
+                <div className="text-muted-foreground text-xs">{m.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Contact CTA */}
+        <div className="card-glow-border rounded-2xl p-8 md:p-10 text-center relative overflow-hidden">
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 0%, oklch(0.65 0.28 310 / 0.25), transparent 70%)",
+            }}
+          />
+          <div className="relative">
+            <h2 className="font-pixel text-base md:text-xl text-glow mb-4">
+              ГОТОВ КУПИТЬ?
+            </h2>
+            <p className="text-muted-foreground text-sm md:text-base mb-6">
+              Напиши администратору в Telegram прямо сейчас
+            </p>
+            <a
+              href="https://t.me/Warrioxik"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block gradient-primary text-primary-foreground font-pixel text-xs px-8 py-4 rounded-xl hover:opacity-90 hover:shadow-glow transition-all duration-300 tracking-wider"
+            >
+              ✈ @Warrioxik
+            </a>
+            <div className="mt-6">
+              <Link
+                to="/"
+                className="font-pixel text-[10px] text-muted-foreground hover:text-accent tracking-wider transition-colors"
+              >
+                ← К ВЫБОРУ ПРИВИЛЕГИЙ
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer className="border-t border-border/40 mt-20">
+        <div className="max-w-6xl mx-auto px-6 py-8 text-center">
+          <span className="font-pixel text-[10px] text-muted-foreground tracking-wider">
+            ©AnarchyWorld 2026
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

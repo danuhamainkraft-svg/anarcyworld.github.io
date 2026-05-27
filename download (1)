@@ -1,0 +1,258 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import logo from "@/assets/anarchy-logo.jpeg";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AnarchyWorld — Лучшая анархия Minecraft" },
+      { name: "description", content: "AnarchyWorld — лучшая анархия. IP: AnarchyWorld.veroid.fun. Купи донат: Витязь, Барон, Граф, Монарх." },
+    ],
+  }),
+  component: Index,
+});
+
+type Priv = {
+  name: string;
+  price: number;
+  perks: string[];
+  bonuses?: string[];
+  popular?: boolean;
+};
+
+const privileges: Priv[] = [
+  {
+    name: "Витязь",
+    price: 9,
+    perks: ["/kit", "/wb", "/hat", "x1.2 бустер монет"],
+  },
+  {
+    name: "Барон",
+    price: 39,
+    perks: [
+      "Уникальный набор — /kit",
+      "Открыть эндер-сундук — /enderchest",
+      "Восстановить голод — /feed",
+      "Очистить инвентарь — /clear",
+      "Получить зарплату — /salary",
+      "Режим афк — /afk",
+      "Префикс в чате и табе — Барон",
+    ],
+    bonuses: [
+      "Личная монетная зарплата — 25.000",
+      "Слотов на аукционе — 6",
+      "Регионов привата — 5",
+      "Точек дома — 4",
+      "Бустер монет с мобов — x1.4",
+      "Все возможности предыдущей привилегии",
+    ],
+  },
+  {
+    name: "Граф",
+    price: 79,
+    perks: ["/heal", "/repair", "/ignore", "/day", "/rtp", "x1.8 бустер монет"],
+    bonuses: [
+      "Личная монетная зарплата — 100.000",
+      "Личная зарплата хаосами — 80.002",
+      "Бустер скупщика — x2.00",
+      "Слотов на аукционе — 10",
+      "Точек дома — 8",
+    ],
+  },
+  {
+    name: "Герцог",
+    price: 169,
+    perks: [
+      "Уникальный набор — /kit",
+      "Посмотреть инвентарь игрока — /invsee",
+      "Список игроков рядом — /near",
+      "Телепортация к игрокам — /rtp",
+      "Открыть наковальню — /anvil",
+      "Получить зарплату — /salary",
+      "Префикс в чате и табе — Герцог",
+    ],
+    bonuses: [
+      "Личная монетная зарплата — 75.000",
+      "Личная зарплата хаосами — 500",
+      "Слотов на аукционе — 8",
+      "Регионов привата — 8",
+      "Точек дома — 6",
+      "Бустер монет с мобов — x2.2",
+      "Все возможности предыдущей привилегии",
+    ],
+    popular: true,
+  },
+  {
+    name: "Монарх",
+    price: 279,
+    perks: [
+      "Уникальный набор — /kit",
+      "Починить все предметы — /repair all",
+      "Режим полета — /fly",
+      "Оповещение — /bc (сообщение)",
+      "Отключить ЛС — /msgtoggle",
+      "Получить зарплату — /salary",
+      "Префикс в чате и табе — Монарх",
+    ],
+    bonuses: [
+      "Личная монетная зарплата — 100.000",
+      "Личная зарплата хаосами — 800",
+      "Бустер скупщика — x2.0",
+      "Слотов на аукционе — 10",
+      "Точек дома — 8",
+      "Все возможности предыдущей привилегии",
+    ],
+  },
+];
+
+function PrivCard({ p }: { p: Priv }) {
+  return (
+    <div className="card-glow-border rounded-2xl p-6 flex flex-col relative group">
+      {/* Glow overlay on hover */}
+      <div
+        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 0%, oklch(0.65 0.28 310 / 0.3), transparent 70%)",
+        }}
+      />
+
+      {p.popular && (
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 gradient-primary text-primary-foreground text-[10px] font-pixel px-4 py-1.5 rounded-full shadow-glow z-10">
+          ПОПУЛЯРНО
+        </div>
+      )}
+
+      <h3 className="font-pixel text-xl md:text-2xl text-glow mb-5 relative text-center">
+        {p.name}
+      </h3>
+
+      <div className="flex items-baseline justify-center gap-1 mb-6 relative">
+        <span className="text-4xl md:text-5xl font-bold text-foreground">{p.price}</span>
+        <span className="text-muted-foreground text-xl font-bold">₽</span>
+      </div>
+
+      <ul className="space-y-2.5 mb-5 relative flex-1">
+        {p.perks.map((perk) => (
+          <li key={perk} className="flex items-start gap-2.5 text-sm">
+            <span className="text-accent mt-0.5 text-xs">▸</span>
+            <span className="font-mono text-muted-foreground">{perk}</span>
+          </li>
+        ))}
+      </ul>
+
+      {p.bonuses && (
+        <div className="mb-5 relative">
+          <div className="text-[10px] font-pixel text-accent mb-2.5 tracking-wider">
+            БОНУСЫ
+          </div>
+          <ul className="space-y-1.5">
+            {p.bonuses.map((b) => (
+              <li key={b} className="flex items-start gap-2 text-xs text-muted-foreground">
+                <span className="text-primary mt-0.5 text-[10px]">✦</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <button className="mt-auto relative gradient-primary text-primary-foreground font-pixel text-[10px] py-3.5 rounded-xl hover:opacity-90 hover:shadow-glow transition-all duration-300 tracking-wider">
+        КУПИТЬ
+      </button>
+    </div>
+  );
+}
+
+function Index() {
+  const ip = "AnarchyWorld.veroid.fun";
+  const [copied, setCopied] = useState(false);
+
+  const copyIp = async () => {
+    try {
+      await navigator.clipboard.writeText(ip);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* ====== HERO ====== */}
+      <header className="relative overflow-hidden flex-1 flex flex-col items-center justify-center px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+        {/* Background glow */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 40% at 50% 20%, oklch(0.55 0.22 305 / 0.35), transparent 70%)",
+          }}
+        />
+
+        <div className="relative z-10 text-center max-w-4xl mx-auto">
+          {/* Logo */}
+          <div className="mb-8 animate-float">
+            <img
+              src={logo}
+              alt="AnarchyWorld"
+              className="mx-auto w-20 h-20 md:w-28 md:h-28 rounded-2xl shadow-glow border border-primary/30 object-cover"
+            />
+          </div>
+
+          {/* Title */}
+          <h1 className="font-pixel text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-glow-strong mb-5 leading-tight tracking-tight break-words">
+            ANARCHYWORLD
+          </h1>
+
+          {/* Subtitle */}
+          <p className="font-pixel text-sm md:text-lg text-accent mb-10 tracking-wide">
+            Лучшая анархия
+          </p>
+
+          {/* IP Block */}
+          <div className="inline-flex flex-col items-center card-glass rounded-2xl px-8 md:px-12 py-6 md:py-8 animate-pulse-glow cursor-pointer select-none" onClick={copyIp}>
+            <div className="text-[10px] font-pixel text-muted-foreground mb-3 tracking-widest">
+              IP СЕРВЕРА
+            </div>
+            <div className="font-pixel text-base sm:text-lg md:text-2xl text-glow shimmer-text break-all text-center">
+              {ip}
+            </div>
+            <div className="text-[10px] font-pixel text-accent mt-3 h-4 tracking-wider">
+              {copied ? "СКОПИРОВАНО ✓" : "НАЖМИ ЧТОБЫ СКОПИРОВАТЬ"}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ====== DONATE ====== */}
+      <section id="donate" className="relative px-6 py-20 md:py-28">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14 md:mb-20">
+            <h2 className="font-pixel text-2xl md:text-4xl text-glow mb-4">
+              <span className="inline-block mr-2">🟣</span>
+              КУПИТЬ ДОНАТ
+            </h2>
+            <p className="text-muted-foreground text-sm md:text-base">
+              Выбери свою привилегию и владычествуй
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 md:gap-8 items-stretch">
+            {privileges.map((p) => (
+              <PrivCard key={p.name} p={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ====== FOOTER ====== */}
+      <footer className="border-t border-border/40 mt-auto">
+        <div className="max-w-6xl mx-auto px-6 py-8 text-center">
+          <span className="font-pixel text-[10px] text-muted-foreground tracking-wider">
+            ©AnarchyWorld 2026
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}
